@@ -1,0 +1,3 @@
+interface:
+  display_name: "Serial Policy Optimize"
+  short_description: "Optimize a policy through serial, measured experiments"

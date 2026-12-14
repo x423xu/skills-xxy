@@ -1,0 +1,5 @@
+interface:
+  display_name: "Worktree Rule"
+  short_description: "Isolate, commit, integrate, and clean up agent work"
+policy:
+  allow_implicit_invocation: true

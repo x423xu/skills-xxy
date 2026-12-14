@@ -1,40 +1,60 @@
 # skills-xxy
 
-这个仓库提供从 GitHub 安装的 Codex Skills。
+从 GitHub 安装的 Codex Skills。三个技能均支持**用户级安装**（跨项目使用）和**项目级安装**（只用于指定项目）。
 
-## paper-method-refiner
+| 技能 | 用途 | 调用 |
+| --- | --- | --- |
+| [paper-method-refiner](skills/paper-method-refiner/) | 分层解读论文方法、模型结构、公式和张量形状；需要时展示 PDF 原图子图。 | `$paper-method-refiner` |
+| [serial-policy-optimize](skills/serial-policy-optimize/) | 对策略、算法或配置做串行优化：先约定目标和验收条件，再做基线、排序和实验。 | `$serial-policy-optimize` |
+| [worktree-rule](skills/worktree-rule/) | 用 Git worktree 隔离 Agent 的工作，并规范提交、集成、验证和清理。 | `$worktree-rule` |
 
-按 H / M / L 三层讲解论文方法、模型架构、公式和张量形状。用户提供的 PDF 有对应原理图时，裁切并展示相关子图，不用整页替代。
+## 用户级安装
 
-### 用户级安装（跨项目使用）
-
-在 **Codex 对话**里输入（不是终端命令）：
+在 **Codex 对话**里任选一条（不是终端命令）：
 
 ```text
 $skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/paper-method-refiner
+$skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/serial-policy-optimize
+$skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/worktree-rule
 ```
 
-用 `$paper-method-refiner` 调用。默认由安装器写入 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。中间文件和供对话查看的截图保存在系统临时目录，不创建项目 `.artifacts`；若明确指定导出位置则按请求处理。
+安装器的默认目标是 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。用表中的 `$技能名` 调用。Codex 也可发现手动放在 `~/.agents/skills/` 的用户级技能。若安装目标已有同名目录，安装器会拒绝覆盖；升级前请先处理旧副本。
 
-### 项目级安装（只在一个项目使用）
+## 项目级安装
 
-从目标项目根目录，在 **Codex 对话**里输入：
+从**目标项目根目录**打开 Codex，在对话里输入（将 URL 最后一段替换为上表的技能名）：
 
 ```text
-$skill-installer 从 https://github.com/x423xu/skills-xxy/tree/main/skills/paper-method-refiner 安装到当前项目根目录的 .agents/skills/（请把该绝对目录传给安装器的 --dest，不要使用默认用户目录）。
+$skill-installer 从 https://github.com/x423xu/skills-xxy/tree/main/skills/paper-method-refiner 安装到当前项目根目录的 .agents/skills/（把该目录的绝对路径传给 --dest，不使用默认用户目录）。
 ```
 
-安装结果应为 `<项目根目录>/.agents/skills/paper-method-refiner/SKILL.md`，同时包含 `references/`、`scripts/`。也可下载或克隆仓库后，把 `skills/paper-method-refiner/` 整个文件夹复制到项目的 `.agents/skills/`，无需改技能文件。
+验证安装结果为 `<项目根目录>/.agents/skills/<技能名>/SKILL.md`。也可克隆本仓库，再把整个技能目录复制进去，保留其中的 `agents/`、`assets/`、`references/` 或 `scripts/`（如有）。同名技能在两个范围都装了时，以 Codex 实际加载的副本为准；不要假定项目级会自动覆盖用户级。
 
-只在首次需要生成文件时创建 `<项目根目录>/.artifacts/.paper-method-refiner/`。本技能的临时渲染、裁图、提取文本和明确请求的归档都保存在其中的本次任务目录。从项目子目录调用也使用同一产物根；纯问答不创建目录。建议按项目需求忽略 `/.artifacts/.paper-method-refiner/`，避免误提交论文和截图。
+## 使用示例
 
-### 调用与注意事项
+### paper-method-refiner
 
 ```text
-$paper-method-refiner 解读这份 PDF 的模型架构；如果论文里有对应原理图，请展示相关子图。
+$paper-method-refiner 解读这份 PDF 的模型架构；如果有对应原理图，请展示相关子图。
 ```
 
-- 如果同时安装两个范围，以 Codex 实际加载的副本为准；Codex 不合并同名副本，不要假定项目级自动覆盖用户级。
-- 如果技能未显示，重新打开 Codex 再检查。若仓库是私有的，安装方须先具备仓库读取权限。
-- 基础讲解是指令型工作流；目录辅助脚本使用 Python 3 标准库。PDF 截图依赖宿主的 PDF 渲染和裁图能力（如已安装的 Poppler 和图片处理库）。如果客户端无法内联图片，会提供裁剪后的 PNG，不用整页或页码替代。
-- 参考：[Codex Skills](https://developers.openai.com/codex/skills)、[Codex 官方安装器](https://github.com/openai/skills/tree/main/skills/.system/skill-installer)。
+- 项目级安装只在需要落盘时创建项目根的 `.artifacts/.paper-method-refiner/`。从子目录调用也不改变产物位置；纯问答不创建目录。用户级使用临时目录，明确指定导出位置时按请求处理。
+- PDF 裁图依赖本机渲染与裁剪能力（如 Poppler 和图片处理库）。不能内联时提供裁好的 PNG。建议忽略 `/.artifacts/.paper-method-refiner/`，不要误提交论文或截图。
+
+### serial-policy-optimize
+
+```text
+$serial-policy-optimize 优化当前仓库的批处理配置：在输出一致的前提下，把固定用例的中位耗时降低 20%，最多用 90 分钟。
+```
+
+先明确同意目标和验收条件，再开始实验。未指定时限时默认 **4 小时**（含等待确认的时间）；普通对话不会在截止时自动唤醒。实验串行执行，记录基线、每轮结果和最佳已验证方案。实验记录按项目约定存放，不使用论文技能的专用目录。
+
+### worktree-rule
+
+```text
+$worktree-rule 在独立 worktree 完成本次改动，验证后按约定集成，并清理这次创建的 worktree。
+```
+
+安装只让技能可被调用，不会自动修改项目文件。若希望固定采用该规则，可把 [AGENTS.md 片段](skills/worktree-rule/assets/AGENTS.md.snippet) 加到项目根目录的 `AGENTS.md`。供团队使用时，将项目级技能和指令一起纳入新 worktree 的基线；未提交的技能不会随新 worktree 自动复制，委派前须确认其他 Agent 能读取明确指定的技能副本。此技能需要 Git 仓库；未经授权不创建分支。
+
+如果技能未显示，重新打开 Codex 并检查安装路径。参考：[Codex Skills](https://developers.openai.com/codex/skills)｜[Codex 官方安装器](https://github.com/openai/skills/tree/main/skills/.system/skill-installer)。
