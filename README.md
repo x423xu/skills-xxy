@@ -1,9 +1,10 @@
 # skills-xxy
 
-从 GitHub 安装的 Codex Skills。三个技能均支持**用户级安装**（跨项目使用）和**项目级安装**（只用于指定项目）。
+从 GitHub 安装的 Codex Skills。所有技能均支持**用户级安装**（跨项目使用）和**项目级安装**（只用于指定项目）。
 
 | 技能 | 用途 | 调用 |
 | --- | --- | --- |
+| [critical-thinking-debug](skills/critical-thinking-debug/) | 针对已出现的软件故障，核对实际运行证据、验证从执行路径到症状的因果链，并排查竞争解释。 | `$critical-thinking-debug` |
 | [paper-method-refiner](skills/paper-method-refiner/) | 分层解读论文方法、模型结构、公式和张量形状；需要时展示 PDF 原图子图。 | `$paper-method-refiner` |
 | [serial-policy-optimize](skills/serial-policy-optimize/) | 对策略、算法或配置做串行优化：先约定目标和验收条件，再做基线、排序和实验。 | `$serial-policy-optimize` |
 | [worktree-rule](skills/worktree-rule/) | 用 Git worktree 隔离 Agent 的工作，并规范提交、集成、验证和清理。 | `$worktree-rule` |
@@ -13,6 +14,7 @@
 在 **Codex 对话**里任选一条（不是终端命令）：
 
 ```text
+$skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/critical-thinking-debug
 $skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/paper-method-refiner
 $skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/serial-policy-optimize
 $skill-installer install https://github.com/x423xu/skills-xxy/tree/main/skills/worktree-rule
@@ -31,6 +33,14 @@ $skill-installer 从 https://github.com/x423xu/skills-xxy/tree/main/skills/paper
 验证安装结果为 `<项目根目录>/.agents/skills/<技能名>/SKILL.md`。也可克隆本仓库，再把整个技能目录复制进去，保留其中的 `agents/`、`assets/`、`references/` 或 `scripts/`（如有）。同名技能在两个范围都装了时，以 Codex 实际加载的副本为准；不要假定项目级会自动覆盖用户级。
 
 ## 使用示例
+
+### critical-thinking-debug
+
+```text
+$critical-thinking-debug 上次升级后，固定用例的输出和基线不同。请核对运行日志、实际执行的代码版本和生效配置，验证差异如何一步步导致这个现象，并排除其他解释。不要改代码。
+```
+
+适用于已有具体症状的故障，不用于常规代码审查或设计推演。尽量提供预期结果、实际结果、首次出现问题的版本，以及能对应到同一次运行的日志或产物。证据不足时区分已证实的发现和待验证的假设，不强行给出根因。
 
 ### paper-method-refiner
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Critical Thinking Debug"
+  short_description: "Verify failure causes through causal evidence"
+policy:
+  allow_implicit_invocation: true
